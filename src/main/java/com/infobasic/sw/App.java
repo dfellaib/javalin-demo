@@ -1,5 +1,6 @@
 package com.infobasic.sw;
 
+import com.infobasic.sw.controller.StudenteController;
 import io.javalin.Javalin;
 
 public class App
@@ -11,5 +12,8 @@ public class App
 
         // Creiamo una rotta di test (/health)
         app.get("/health", ctx -> ctx.result("I am alive!") );
+
+        StudenteController studenteController = new StudenteController();
+        studenteController.registraRotte(app);
     }
 }
