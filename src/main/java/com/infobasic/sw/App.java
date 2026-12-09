@@ -1,6 +1,7 @@
 package com.infobasic.sw;
 
 import com.infobasic.sw.controller.StudenteController;
+import com.infobasic.sw.service.StudenteService;
 import io.javalin.Javalin;
 
 public class App
@@ -13,7 +14,11 @@ public class App
         // Creiamo una rotta di test (/health)
         app.get("/health", ctx -> ctx.result("I am alive!") );
 
-        StudenteController studenteController = new StudenteController();
+
+        // Dove faccio il new di StudenteService? In app oppure in Controller
+        // Metto in App per separazione responsabilità tra classi
+        StudenteService studenteService = new StudenteService();
+        StudenteController studenteController = new StudenteController(studenteService);
         studenteController.registraRotte(app);
     }
 }
